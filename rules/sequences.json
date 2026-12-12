@@ -1,0 +1,24 @@
+{
+  "tier1": {"name": "SDR sequence, Tier 1 (1:1, five channels)", "touches": [
+    {"day": 1, "channel": "email", "type": "email_intro"},
+    {"day": 2, "channel": "linkedin", "type": "linkedin_connect"},
+    {"day": 4, "channel": "email", "type": "email_value"},
+    {"day": 6, "channel": "phone", "type": "call_opener"},
+    {"day": 8, "channel": "linkedin", "type": "linkedin_message"},
+    {"day": 10, "channel": "mail", "type": "direct_mail"},
+    {"day": 14, "channel": "email", "type": "email_proof"},
+    {"day": 21, "channel": "email", "type": "email_breakup"}]},
+  "tier2": {"name": "SDR sequence, Tier 2 (1:few, four channels)", "touches": [
+    {"day": 1, "channel": "email", "type": "email_intro"},
+    {"day": 3, "channel": "linkedin", "type": "linkedin_connect"},
+    {"day": 5, "channel": "email", "type": "email_value"},
+    {"day": 8, "channel": "phone", "type": "call_opener"},
+    {"day": 11, "channel": "linkedin", "type": "linkedin_message"},
+    {"day": 16, "channel": "email", "type": "email_proof"},
+    {"day": 23, "channel": "email", "type": "email_breakup"}]},
+  "tier3": {"name": "SDR sequence, Tier 3 (1:many, light touch)", "touches": [
+    {"day": 1, "channel": "email", "type": "email_intro"},
+    {"day": 4, "channel": "linkedin", "type": "linkedin_connect"},
+    {"day": 8, "channel": "email", "type": "email_value"},
+    {"day": 16, "channel": "email", "type": "email_breakup"}]}
+}

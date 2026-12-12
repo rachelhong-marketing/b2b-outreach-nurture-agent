@@ -1,0 +1,17 @@
+{
+  "angles": {
+    "economic_buyer": "the cost and risk of customer data that cannot be trusted",
+    "champion": "less manual cleanup and reporting you can stand behind",
+    "technical_evaluator": "how it connects to your CRM and what it changes in the data",
+    "end_user": "less time spent fixing records",
+    "other": "customer data you can trust"
+  },
+  "email_intro": {"subject": "{company} and customer data", "body": "Hi {first_name},\n\n{pillar}\n\nI work with teams in {industry} on {angle}. Would it be useful to share how a similar team approached it?\n\n{sender_name}, {sender_title}, {sender_company}\n\n{unsubscribe_line}"},
+  "email_value": {"subject": "A short checklist for {company}", "body": "Hi {first_name},\n\nFollowing up with something you can use whether or not we talk: {asset}.\n\nIt is written for people focused on {angle}.\n\n{sender_name}\n\n{unsubscribe_line}"},
+  "email_proof": {"subject": "How a similar team did it", "body": "Hi {first_name},\n\n{proof_claim} ({proof_source})\n\nIf {angle} is on your list this year, I can walk you through the details in 20 minutes.\n\n{sender_name}\n\n{unsubscribe_line}"},
+  "email_breakup": {"subject": "Should I close this out?", "body": "Hi {first_name},\n\nI have not heard back, so I will stop here. If {angle} becomes a priority, you know where to find me.\n\n{sender_name}\n\n{unsubscribe_line}"},
+  "linkedin_connect": {"subject": "", "body": "Hi {first_name}, I work with {industry} teams on {angle}. Glad to connect."},
+  "linkedin_message": {"subject": "", "body": "Thanks for connecting, {first_name}. {pillar} If it is useful, I can send a short checklist: {asset}."},
+  "call_opener": {"subject": "", "body": "Hi {first_name}, this is {sender_name} from {sender_company}. I sent a note about {angle} for {company}. Is this a good moment for 30 seconds? If not, when should I try again? (Voicemail: say your name, one reason, your number twice.)"},
+  "direct_mail": {"subject": "", "body": "Piece: one-page note with QR code. Line: {pillar} Ask: scan to {asset}. Mail to {first_name} {last_name}, {title}, {company}. Footer: {mail_footer}"}
+}

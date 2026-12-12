@@ -1,0 +1,22 @@
+contact_id,account_id,first_name,last_name,title,email,email_status,phone,linkedin_url,mail_street,mail_city,mail_state,mail_zip,country,last_verified,source,engaged
+C001,A002,Jordan,Vale,Chief Data Officer,jordan.vale@brightmoor.example,valid,555-0100,https://linkedin.example/in/jordan-vale,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,zoominfo,yes
+C002,A002,Riley,Stone,Head of Marketing Operations,riley.stone@brightmoor.example,valid,555-0100,https://linkedin.example/in/riley-stone,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,zoominfo,yes
+C003,A001,Jamie,Cross,Director of Marketing,jamie.cross@alderlogistics.example,valid,,https://linkedin.example/in/jamie-cross,,,,,United States,2026-11-10,zoominfo,no
+C004,A001,Pat,Ellis,Chief Financial Officer,info@alderlogistics.example,valid,555-0100,https://linkedin.example/in/pat-ellis,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,zoominfo,no
+C005,A001,Sam,Ortiz,Data Engineer,sam.ortiz@alderlogistics.example,invalid,555-0100,https://linkedin.example/in/sam-ortiz,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,zoominfo,no
+C006,A003,Skyler,Finch,Head of Customer Data,skyler.finch@cobaltridge.example,valid,555-0100,https://linkedin.example/in/skyler-finch,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,zoominfo,yes
+C007,A003,Morgan,Blake,Chief Information Officer,morgan.blake@cobaltridge.example,valid,555-0100,https://linkedin.example/in/morgan-blake,10 Sample Way,Sample City,NJ,07030,United States,2025-03-02,zoominfo,
+C008,A003,Skyler,Finch,Head of Customer Data,Skyler.Finch@CobaltRidge.example,valid,555-0100,https://linkedin.example/in/skyler-finch,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,clay,
+C009,A008,Taylor,Moss,Chief Operating Officer,taylor.moss@harborpoint.example,valid,555-0100,https://linkedin.example/in/taylor-moss,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,zoominfo,yes
+C010,A008,Drew,Park,Senior Data Engineer,drew.park@harborpoint.example,valid,555-0100,https://linkedin.example/in/drew-park,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,zoominfo,no
+C011,A008,Casey,Lin,Director of Marketing Operations,casey.lin@harborpoint.example,risky,555-0100,https://linkedin.example/in/casey-lin,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,zoominfo,yes
+C012,A004,Parker,Dale,VP Marketing,parker.dale@dunmorehealth.example,valid,555-0100,https://linkedin.example/in/parker-dale,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,zoominfo,
+C013,A004,Lee,Fox,Marketing Manager,lee.fox@dunmorehealth.example,unknown,,,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,zoominfo,
+C014,A005,Morgan,Hale,VP Customer Experience,morgan.hale@eastlakemutual.example,valid,555-0100,https://linkedin.example/in/morgan-hale,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,zoominfo,yes
+C015,A005,Avery,Lane,Marketing Operations Manager,avery.lane@eastlakemutual.example,valid,555-0100,https://linkedin.example/in/avery-lane,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,zoominfo,yes
+C016,A005,Quinn,Reed,CRM Administrator,quinn.reed@eastlakemutual.example,valid,555-0100,https://linkedin.example/in/quinn-reed,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,zoominfo,no
+C017,A005,Hal,Winter,Chief Financial Officer,hal.winter@eastlakemutual.example,valid,555-0100,https://linkedin.example/in/hal-winter,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,zoominfo,
+C018,A006,Reese,Grove,Marketing Manager,reese.grove@foxhallcu.example,valid,555-0100,,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,zoominfo,
+C019,A007,Dana,Wu,Director of Marketing,dana.wu@garnetfreight.example,valid,555-0100,https://linkedin.example/in/dana-wu,10 Sample Way,Sample City,NJ,07030,Canada,2026-11-10,zoominfo,
+C020,A009,Imogen,Hart,Head of Marketing,imogen.hart@ivywood.example,valid,555-0100,https://linkedin.example/in/imogen-hart,,,,,United Kingdom,2026-11-10,zoominfo,
+C021,A004,Robin,Cole,VP Engineering,robin.cole@dunmorehealth.example,valid,555-0100,https://linkedin.example/in/robin-cole,10 Sample Way,Sample City,NJ,07030,United States,2026-11-10,zoominfo,

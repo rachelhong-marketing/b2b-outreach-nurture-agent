@@ -1,0 +1,10 @@
+account_id,company,domain,industry,region,tier,owner
+A001,Alder Logistics Group,alderlogistics.example,Logistics,United States,1,Dana Owner
+A002,Brightmoor Insurance,brightmoor.example,Insurance,United States,1,Dana Owner
+A003,Cobalt Ridge Bank,cobaltridge.example,Financial services,United States,1,Lee Account
+A008,Harbor Point Capital,harborpoint.example,Financial services,United States,1,Lee Account
+A004,Dunmore Health Network,dunmorehealth.example,Healthcare,United States,2,Sam Rep
+A005,Eastlake Mutual,eastlakemutual.example,Insurance,United States,2,Sam Rep
+A006,Foxhall Credit Union,foxhallcu.example,Financial services,United States,2,Sam Rep
+A007,Garnet Freight,garnetfreight.example,Logistics,Canada,3,Sam Rep
+A009,Ivywood Software,ivywood.example,Software,United Kingdom,3,Sam Rep

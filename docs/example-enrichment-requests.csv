@@ -1,0 +1,9 @@
+account_id,company,contact_id,contact,missing,reason
+A001,Alder Logistics Group,C003,Jamie Cross,phone,no phone number
+A001,Alder Logistics Group,C003,Jamie Cross,mail,incomplete mailing address
+A001,Alder Logistics Group,C004,Pat Ellis,email,generic address
+A001,Alder Logistics Group,C005,Sam Ortiz,email,email status is invalid
+A004,Dunmore Health Network,C013,Lee Fox,email,email status is unknown
+A004,Dunmore Health Network,C013,Lee Fox,linkedin,no LinkedIn URL
+A004,Dunmore Health Network,C013,Lee Fox,phone,no phone number
+A006,Foxhall Credit Union,C018,Reese Grove,linkedin,no LinkedIn URL
