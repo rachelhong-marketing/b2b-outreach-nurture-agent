@@ -5,7 +5,7 @@ description: Follow-up after a B2B campaign launches. Triages campaign leads int
 
 # Account outreach and nurture
 
-Step 7 of the B2B Campaign Lifecycle Toolkit. It follows the campaign test planner and comes before reporting. You do the thinking and the writing. The Python tool does the sorting, matching and checking, so run it and never guess a decision or a count. You never send anything. A person approves every message.
+Step 7 of the B2B Campaign Toolkit. It follows the campaign test planner and comes before reporting. You do the thinking and the writing. The Python tool does the sorting, matching and checking, so run it and never guess a decision or a count. You never send anything. A person approves every message.
 
 ## Terms (spell these out for the user)
 - **SDR:** sales development representative, who does first outreach.
