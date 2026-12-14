@@ -6,6 +6,19 @@
 
 After a campaign launches, two groups of people need follow-up. Campaign leads who responded but are not ready for sales need **nurture**. Target-account contacts pulled from a data provider (ZoomInfo, Clay) need **SDR outreach** (sales development reps). This agent handles both: it decides where each lead goes, finds the gaps in each target account's contacts, and drafts the multi-channel outreach for a person to approve. It works as a Claude skill or an agent, with a small Python tool that does the counting and checking. It never sends anything.
 
+## What it writes, and what it doesn't
+
+| | Written by the agent | Not written or done by the agent |
+|---|---|---|
+| SDR email | A full draft of each email: subject, body, opt-out line | Sending it |
+| LinkedIn | Connection notes and follow-up messages | Posting or sending them |
+| Phone | Call talking points | Making the call |
+| Direct mail | The copy, plus a tracking code, short link and QR line | Printing or mailing it |
+| Nurture emails | The plan only: each email's topic, its call to action, and the timing ([tracks](docs/nurture-tracks.md)) | The full email copy. Write it from the plan, or ask Claude to draft it from your approved messaging |
+| Facts and claims | Only what is in your approved messaging file (step 1). Anything missing shows as `[add: ...]` | Inventing proof, numbers or customer names |
+
+Every draft goes through the [pre-send checks](#pre-send-checks) and is meant to be edited into your own voice before a person sends it.
+
 All data here is made up. Fernhill Software is a fictional company, the accounts and people are invented, and every email domain ends in `.example`. Python 3 only, no packages to install.
 
 ## The two lanes
@@ -93,7 +106,7 @@ python3 -m unittest discover -s tests
 - It does not check that an email address is real. Verify in ZoomInfo or Clay.
 - Title matching is a first guess. A person confirms the role for each contact, especially the ones marked as matching more than one role.
 - Privacy rules vary by country and change. The checks are reminders, not legal advice.
-- The drafts are fill-in templates. Edit them into your own voice before they go out.
+- It does not write the nurture email copy, only the plan for it. The SDR outreach drafts are fill-in templates, so edit them into your own voice before they go out.
 
 ## The Claude skill
 

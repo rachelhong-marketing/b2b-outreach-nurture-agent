@@ -1,6 +1,6 @@
 ---
 name: account-outreach
-description: Follow-up after a B2B campaign launches. Triages campaign leads into SDR queue, nurture, hold or suppress; cleans a ZoomInfo or Clay contact export; maps the buying committee by title and finds role, contact-data, quality and engagement gaps; writes Sales Navigator search recipes and lookup specs for missing roles; drafts multi-channel SDR sequences (email, LinkedIn, phone, direct mail) and nurture tracks from approved messaging; runs pre-send checks and writes import files. Use when someone asks who an SDR should contact, how to nurture MQLs that are not sales-ready, how to build outreach for target accounts, or how to turn a ZoomInfo or Clay list into sequences.
+description: Follow-up after a B2B campaign launches. Triages campaign leads into SDR queue, nurture, hold or suppress; cleans a ZoomInfo or Clay contact export; maps the buying committee by title and finds role, contact-data, quality and engagement gaps; writes Sales Navigator search recipes and lookup specs for missing roles; drafts the copy for multi-channel SDR sequences (email, LinkedIn, phone, direct mail) from approved messaging and plans nurture tracks (topic, call to action and timing; full nurture email copy only when asked); runs pre-send checks and writes import files. Use when someone asks who an SDR should contact, how to nurture MQLs that are not sales-ready, how to build outreach for target accounts, or how to turn a ZoomInfo or Clay list into sequences.
 ---
 
 # Account outreach and nurture
