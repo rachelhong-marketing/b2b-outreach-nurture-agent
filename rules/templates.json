@@ -39,35 +39,35 @@
   "body": "Piece: one-page note with QR code. Line: {pillar} Ask: scan to {asset}. Mail to {first_name} {last_name}, {title}, {company}. Footer: {mail_footer}"
  },
  "nurture": {
-  "crawl_guide": {
+  "learn_guide": {
    "subject": "A guide to customer data you can trust",
    "body": "Hi {first_name},\n\nThanks for taking a look at what we shared. If {angle} is on your mind, this guide covers where the problems usually start and how teams spot them early: {asset_guide}.\n\n{nurture_sender}\n\n{nurture_footer}"
   },
-  "crawl_checklist": {
+  "learn_checklist": {
    "subject": "A short checklist you can use today",
    "body": "Hi {first_name},\n\nA quick follow-up. This one-page checklist is for people focused on {angle}. It is useful whether or not we ever talk: {asset_checklist}.\n\n{nurture_sender}\n\n{nurture_footer}"
   },
-  "crawl_story": {
+  "learn_story": {
    "subject": "How a similar team approached it",
    "body": "Hi {first_name},\n\n{proof_claim} ({proof_source})\n\nThat is one example. If {angle} is a priority for you, reply and tell me what you are dealing with, and I will point you to the most useful material.\n\n{nurture_sender}\n\n{nurture_footer}"
   },
-  "walk_compare": {
+  "compare_how_it_works": {
    "subject": "How it works, in plain terms",
    "body": "Hi {first_name},\n\n{pillar}\n\nIf you are weighing options for {angle}, this page shows how it works step by step: {asset_how_it_works}.\n\n{nurture_sender}\n\n{nurture_footer}"
   },
-  "walk_story": {
+  "compare_story": {
    "subject": "A story from a team like yours",
    "body": "Hi {first_name},\n\n{proof_claim} ({proof_source})\n\nThe full story is here: {proof_link}. It is written for people focused on {angle}.\n\n{nurture_sender}\n\n{nurture_footer}"
   },
-  "walk_quiz": {
+  "compare_check": {
    "subject": "Where does your customer data stand?",
-   "body": "Hi {first_name},\n\nThis short readiness quiz shows where your customer data is strong and where it needs work, with {angle} in mind. It takes a few minutes: {asset_quiz}.\n\n{nurture_sender}\n\n{nurture_footer}"
+   "body": "Hi {first_name},\n\nThis short data health check shows where your customer data is strong and where it needs work, with {angle} in mind. It takes a few minutes: {asset_check}.\n\n{nurture_sender}\n\n{nurture_footer}"
   },
-  "run_session": {
+  "decide_session": {
    "subject": "A short working session?",
    "body": "Hi {first_name},\n\nBased on what you have looked at, a useful next step may be a short working session on {angle}. We would work from your own questions, not a demo script.\n\nPick a time that suits you: {booking_url}\n\n{nurture_sender}\n\n{nurture_footer}"
   },
-  "run_objections": {
+  "decide_objections": {
    "subject": "Straight answers to common questions",
    "body": "Hi {first_name},\n\nBefore you decide, here are plain answers to the questions teams ask most about {angle}: {asset_faq}.\n\nIf yours is not there, reply and ask.\n\n{nurture_sender}\n\n{nurture_footer}"
   }

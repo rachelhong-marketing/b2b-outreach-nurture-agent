@@ -44,8 +44,8 @@
   },
   {
    "id": "S3",
-   "kind": "quiz",
-   "name": "the customer data readiness quiz (fernhill.example/quiz)"
+   "kind": "check",
+   "name": "the customer data health check (fernhill.example/health-check)"
   },
   {
    "id": "S4",

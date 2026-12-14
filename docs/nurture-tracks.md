@@ -4,7 +4,7 @@ Three stages, each split by persona (economic buyer, technical evaluator, champi
 
 Rules for every track: no more than 4 marketing emails in 30 days across all programs, at least 7 days between nurture emails, and a stop on unsubscribe, hard bounce or do-not-contact.
 
-## Crawl
+## Learn
 
 Build trust and awareness. Teach, do not sell.
 
@@ -14,7 +14,7 @@ Build trust and awareness. Teach, do not sell.
 | 7 | Short checklist or template | Download the checklist |
 | 21 | Customer story or data point | See how a similar team did it |
 
-## Walk
+## Compare
 
 Help them compare options and see themselves using it.
 
@@ -22,9 +22,9 @@ Help them compare options and see themselves using it.
 |---|---|---|
 | 0 | Comparison or how-it-works piece | See how it works |
 | 10 | Customer story close to their industry | Read the story |
-| 21 | Invite to a webinar or short assessment | Take the readiness quiz |
+| 21 | Invite to a webinar or short assessment | Take the health check |
 
-## Run
+## Decide
 
 They are close. Make the next step easy and ask for it.
 
@@ -37,4 +37,4 @@ They are close. Make the next step easy and ask for it.
 
 - **To the SDR:** a real response and fit A or B, or a real response at a Tier 1 or Tier 2 account.
 - **Removed:** unsubscribe, hard bounce or do-not-contact.
-- **Restart:** no activity for 90 days, back to the crawl stage.
+- **Restart:** no activity for 90 days, back to the learn stage.

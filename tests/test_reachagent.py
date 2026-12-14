@@ -211,13 +211,13 @@ class Checks(Setup):
 
 class NurtureCopy(Setup):
     def drafts(self, messaging=None, pairs=None):
-        pairs = pairs or {("crawl", "champion"), ("walk", "economic_buyer"), ("run", "technical_evaluator")}
+        pairs = pairs or {("learn", "champion"), ("compare", "economic_buyer"), ("decide", "technical_evaluator")}
         return nurture.draft_emails(pairs, self.rules, self.templates, messaging or self.messaging)
 
     def test_every_email_in_each_track_is_drafted(self):
         d = self.drafts()
         self.assertEqual(len(d), 3 + 3 + 2)
-        self.assertEqual([x["step"] for x in d if x["track"] == "run-technical_evaluator"], [1, 2])
+        self.assertEqual([x["step"] for x in d if x["track"] == "decide-technical_evaluator"], [1, 2])
 
     def test_sample_drafts_pass_the_pre_send_checks(self):
         for x in self.drafts():
@@ -226,13 +226,13 @@ class NurtureCopy(Setup):
     def test_copy_uses_merge_tags_and_the_persona_angle(self):
         d = self.drafts()
         self.assertTrue(all("{{first_name}}" in x["body"] and "{{unsubscribe_link}}" in x["body"] for x in d))
-        self.assertIn(self.templates["angles"]["champion"], next(x for x in d if x["track"] == "crawl-champion")["body"])
+        self.assertIn(self.templates["angles"]["champion"], next(x for x in d if x["track"] == "learn-champion")["body"])
 
     def test_missing_asset_is_marked_not_invented(self):
         m = copy.deepcopy(self.messaging)
-        m["assets"] = [a for a in m["assets"] if a["kind"] != "quiz"]
-        quiz = next(x for x in self.drafts(m) if x["template"] == "walk_quiz")
-        self.assertIn("[add: asset_quiz]", quiz["body"])
+        m["assets"] = [a for a in m["assets"] if a["kind"] != "check"]
+        quiz = next(x for x in self.drafts(m) if x["template"] == "compare_check")
+        self.assertIn("[add: asset_check]", quiz["body"])
         self.assertTrue(any("placeholder" in msg for sev, msg in checks.check_touch(quiz, self.rules, m)))
 
     def test_missing_footer_or_unsubscribe_fails(self):

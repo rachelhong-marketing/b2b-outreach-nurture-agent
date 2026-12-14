@@ -4,7 +4,7 @@
 
 One draft per email in each track that has leads in it. Each draft uses the merge tag `{{first_name}}` for the first name and `{{unsubscribe_link}}` for the unsubscribe link. Swap them for your email platform's syntax. Facts come only from the approved messaging file. A person edits and approves every email before it goes out. Send days and spacing follow the track, and the frequency cap still applies.
 
-## crawl-champion
+## learn-champion
 
 ### Email 1, day 0: Educational guide on the problem
 Call to action: Read the guide
@@ -47,7 +47,7 @@ The Fernhill Software team
 
 You are receiving this because you took part in one of our campaigns. Unsubscribe: {{unsubscribe_link}}. Fernhill Software, 100 Example Street, Sample City (made-up address)
 
-## walk-end_user
+## compare-end_user
 
 ### Email 1, day 0: Comparison or how-it-works piece
 Call to action: See how it works
@@ -80,13 +80,13 @@ The Fernhill Software team
 You are receiving this because you took part in one of our campaigns. Unsubscribe: {{unsubscribe_link}}. Fernhill Software, 100 Example Street, Sample City (made-up address)
 
 ### Email 3, day 21: Invite to a webinar or short assessment
-Call to action: Take the readiness quiz
+Call to action: Take the health check
 
 Subject: Where does your customer data stand?
 
 Hi {{first_name}},
 
-This short readiness quiz shows where your customer data is strong and where it needs work, with less time spent fixing records in mind. It takes a few minutes: the customer data readiness quiz (fernhill.example/quiz).
+This short data health check shows where your customer data is strong and where it needs work, with less time spent fixing records in mind. It takes a few minutes: the customer data health check (fernhill.example/health-check).
 
 The Fernhill Software team
 

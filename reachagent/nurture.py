@@ -4,17 +4,17 @@ from datetime import timedelta
 from .sequences import _Fill, pillar_for
 
 TRACKS = {
-    "crawl": {"goal": "Build trust and awareness. Teach, do not sell.", "emails": [
-        {"day": 0, "type": "Educational guide on the problem", "template": "crawl_guide", "cta": "Read the guide"},
-        {"day": 7, "type": "Short checklist or template", "template": "crawl_checklist", "cta": "Download the checklist"},
-        {"day": 21, "type": "Customer story or data point", "template": "crawl_story", "cta": "See how a similar team did it"}]},
-    "walk": {"goal": "Help them compare options and see themselves using it.", "emails": [
-        {"day": 0, "type": "Comparison or how-it-works piece", "template": "walk_compare", "cta": "See how it works"},
-        {"day": 10, "type": "Customer story close to their industry", "template": "walk_story", "cta": "Read the story"},
-        {"day": 21, "type": "Invite to a webinar or short assessment", "template": "walk_quiz", "cta": "Take the readiness quiz"}]},
-    "run": {"goal": "They are close. Make the next step easy and ask for it.", "emails": [
-        {"day": 0, "type": "Next step: short working session offer", "template": "run_session", "cta": "Pick a time"},
-        {"day": 7, "type": "Answers to common objections", "template": "run_objections", "cta": "Read the answers"}]},
+    "learn": {"goal": "Build trust and awareness. Teach, do not sell.", "emails": [
+        {"day": 0, "type": "Educational guide on the problem", "template": "learn_guide", "cta": "Read the guide"},
+        {"day": 7, "type": "Short checklist or template", "template": "learn_checklist", "cta": "Download the checklist"},
+        {"day": 21, "type": "Customer story or data point", "template": "learn_story", "cta": "See how a similar team did it"}]},
+    "compare": {"goal": "Help them compare options and see themselves using it.", "emails": [
+        {"day": 0, "type": "Comparison or how-it-works piece", "template": "compare_how_it_works", "cta": "See how it works"},
+        {"day": 10, "type": "Customer story close to their industry", "template": "compare_story", "cta": "Read the story"},
+        {"day": 21, "type": "Invite to a webinar or short assessment", "template": "compare_check", "cta": "Take the health check"}]},
+    "decide": {"goal": "They are close. Make the next step easy and ask for it.", "emails": [
+        {"day": 0, "type": "Next step: short working session offer", "template": "decide_session", "cta": "Pick a time"},
+        {"day": 7, "type": "Answers to common objections", "template": "decide_objections", "cta": "Read the answers"}]},
 }
 
 
@@ -37,7 +37,7 @@ def assign(lead, rules, as_of):
             "hold_sends": held, "first_send": sched[0]["send_date"], "schedule": sched,
             "exit_to_sdr": "Real response and fit A or B, or a real response at a Tier 1 or Tier 2 account",
             "exit_remove": "Unsubscribe, hard bounce or do-not-contact",
-            "reenter": f"No activity for {n['reenter_after_days']} days: restart at the crawl stage"}
+            "reenter": f"No activity for {n['reenter_after_days']} days: restart at the learn stage"}
 
 
 def draft_emails(pairs, rules, templates, messaging):
@@ -49,7 +49,7 @@ def draft_emails(pairs, rules, templates, messaging):
     assets = {a.get("kind"): a["name"] for a in messaging.get("assets", [])}
     footer = n["footer"].format(unsubscribe_tag=n["unsubscribe_tag"], mail_footer=rules["mail_footer"])
     rows = []
-    for stage, persona in sorted(pairs, key=lambda x: (["crawl", "walk", "run"].index(x[0]), x[1])):
+    for stage, persona in sorted(pairs, key=lambda x: (["learn", "compare", "decide"].index(x[0]), x[1])):
         for i, e in enumerate(TRACKS[stage]["emails"], start=1):
             tpl = templates["nurture"][e["template"]]
             fields = _Fill(first_name=n["first_name_tag"], angle=templates["angles"].get(persona, templates["angles"]["other"]),

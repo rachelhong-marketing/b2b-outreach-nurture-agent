@@ -1,18 +1,18 @@
 lead_id,email,first_name,last_name,title,company,domain,campaign,member_status,fit,emails_last_30d,country
-L001,uma.reed@brightmoor.example,Uma,Reed,Director of Revenue Operations,Brightmoor Insurance,brightmoor.example,Readiness Quiz,Form Submitted,A,1,United States
+L001,uma.reed@brightmoor.example,Uma,Reed,Director of Revenue Operations,Brightmoor Insurance,brightmoor.example,Data Health Check,Form Submitted,A,1,United States
 L002,nick.po@orchardfin.example,Nick,Po,Marketing Manager,Orchard Finance,orchardfin.example,Webinar,Registered,B,2,United States
 L003,ana.lee@planetfin.example,Ana,Lee,Head of Marketing Operations,Planet Finance,planetfin.example,Email 1,Sent,A,1,United States
 L004,gus.rho@cobaltridge.example,Gus,Rho,Customer Data Manager,Cobalt Ridge Bank,cobaltridge.example,Direct Mail,Direct Mail Received,A,0,United States
 L005,ivy.tan@mapleins.example,Ivy,Tan,Marketing Manager,Maple Insurance,mapleins.example,Email 1,Opened,B,2,United States
-L006,bo.kim@smallshop.example,Bo,Kim,Owner,Small Shop,smallshop.example,Readiness Quiz,Form Submitted,C,1,United States
+L006,bo.kim@smallshop.example,Bo,Kim,Owner,Small Shop,smallshop.example,Data Health Check,Form Submitted,C,1,United States
 L007,cy.dow@harborpoint.example,Cy,Dow,VP Operations,Harbor Point Capital,harborpoint.example,Webinar,Attended,A,1,United States
 L008,di.fry@ridgewaybank.example,Di,Fry,Director of Marketing,Ridgeway Bank,ridgewaybank.example,Email 1,Form Submitted,A,1,United States
 L009,ed.gil@rivalsoft.example,Ed,Gil,Marketing Manager,Rival Soft,rivalsoft.example,Email 1,Opened,B,1,United States
 L010,blocked.person@example.example,Flo,Han,Marketing Manager,Example Co,example.example,Email 1,Opened,B,0,United States
-L011,lead.eleven@tidewaterlog.example,Gil,Ito,Director of Marketing,Tidewater Logistics,tidewaterlog.example,Readiness Quiz,Form Submitted,A,1,United States
+L011,lead.eleven@tidewaterlog.example,Gil,Ito,Director of Marketing,Tidewater Logistics,tidewaterlog.example,Data Health Check,Form Submitted,A,1,United States
 L012,hal.jun@berlinbank.example,Hal,Jun,Marketing Manager,Berlin Bank,berlinbank.example,Webinar,Meeting booked,B,1,Germany
 L013,ira.kay@zenfin.example,Ira,Kay,Marketing Manager,Zen Finance,zenfin.example,Email 2,Clicked Link,A,1,United States
-L014,jo.lam@pinecrestlog.example,Jo,Lam,Head of Customer Data,Pinecrest Logistics,pinecrestlog.example,Readiness Quiz,Survey Completed,A,2,United States
+L014,jo.lam@pinecrestlog.example,Jo,Lam,Head of Customer Data,Pinecrest Logistics,pinecrestlog.example,Data Health Check,Survey Completed,A,2,United States
 L015,kai.mo@fernbank.example,Kai,Mo,Marketing Manager,Fern Bank,fernbank.example,Email 3,Sent,B,6,United States
 L016,lia.ng@eastlakemutual.example,Lia,Ng,Director of Marketing,Eastlake Mutual,eastlakemutual.example,Email 1,Opened,A,1,United States
 L017,max.oh@oldmail.example,Max,Oh,Marketing Manager,Old Mail,oldmail.example,Email 1,Hard bounced,A,1,United States

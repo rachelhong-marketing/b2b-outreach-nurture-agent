@@ -51,7 +51,7 @@ Your export's column names will differ. Pass a column map (`colmaps` in `cli.run
 |---|---|---|
 | Plan | Lead decisions, the SDR queue, nurture list, account gaps with actions, pre-send checks | [Plan](docs/example-plan.md) |
 | Outreach pack | For each account, every touch for every contact, by day and channel, with skipped touches and the reason | [Pack](docs/example-outreach-pack.md) |
-| Nurture tracks | Crawl, walk and run tracks with spacing, exit and restart rules | [Tracks](docs/nurture-tracks.md) |
+| Nurture tracks | Learn, compare and decide tracks with spacing, exit and restart rules | [Tracks](docs/nurture-tracks.md) |
 | Nurture email copy | The drafted emails for each track in use, as a readable file and as a CSV to load into your email platform | [Emails](docs/example-nurture-emails.md), `exports/nurture-email-copy.csv` |
 | Lookup and enrichment files | One row per missing role (for a ZoomInfo or Clay lookup) and one per missing contact detail | [Enrichment](docs/example-enrichment-requests.csv) |
 | Exports | Sequence import file, direct mail list with tracking codes, Sales Navigator account list, SDR queue, tracking sheet, outcome codes | `output/exports/` |
@@ -83,7 +83,7 @@ For example, for an account with no data governance contact:
 - **SDR sequences:** Tier 1 has 8 touches over 21 days across email, LinkedIn, phone and direct mail. Tier 2 has 7 over 23 days without direct mail. Tier 3 has 4 light touches. Edit `rules/sequences.json`.
 - **Sender:** the account owner in `accounts.csv`.
 - **Direct mail:** each piece gets a tracking code, a short link with UTM parameters and a QR line, so replies tie back to the mail. Only complete US addresses are included.
-- **Nurture:** crawl, walk and run tracks by persona, with a drafted email for each step (see `rules/templates.json`, under `nurture`). Stage comes from the campaign member status. A lead who reached the cap of marketing emails in 30 days is held. Emails are spaced at least 7 days apart. A lead leaves for the SDR queue on a real response and fit A or B, or is removed on unsubscribe, bounce or do-not-contact.
+- **Nurture:** learn, compare and decide tracks by persona, with a drafted email for each step (see `rules/templates.json`, under `nurture`). Stage comes from the campaign member status. A lead who reached the cap of marketing emails in 30 days is held. Emails are spaced at least 7 days apart. A lead leaves for the SDR queue on a real response and fit A or B, or is removed on unsubscribe, bounce or do-not-contact.
 
 ## Pre-send checks
 

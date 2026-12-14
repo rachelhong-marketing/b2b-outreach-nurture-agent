@@ -22,7 +22,7 @@ def triage(leads, rules, ctx, as_of):
         email = D.norm_email(l["email"]); dom = (l.get("domain") or email.split("@")[-1]).strip().lower()
         status = l["member_status"].strip(); fit = l["fit"].strip()
         acct = ctx["accounts_by_domain"].get(dom)
-        r = {**l, "decision": "", "reason": "", "stage": rules["stage_map"].get(status, "crawl"),
+        r = {**l, "decision": "", "reason": "", "stage": rules["stage_map"].get(status, "learn"),
              "persona": C.classify(l["title"], rules)[0], "priority": "", "sla_hours": "", "also_outreach_lane": "", "flags": []}
         if status in rules["suppress_statuses"]:
             r.update(decision="Suppress", reason=f"Status is {status}: do not send")

@@ -39,13 +39,13 @@ Only a real response routes a lead to an SDR, and only when fit is A or B. Fit a
 
 | Lead | Track | First send | Notes |
 |---|---|---|---|
-| Ana Lee | crawl-champion | 2026-12-12 |  |
-| Gus Rho | crawl-champion | 2026-12-12 | Target account Cobalt Ridge Bank (tier 1): add to the outreach list |
-| Ivy Tan | crawl-champion | 2026-12-12 |  |
-| Bo Kim | walk-end_user | 2026-12-12 |  |
-| Ira Kay | crawl-champion | 2026-12-12 | Confirm whether 'Clicked Link' should count as a response in your campaign member statuses |
-| Kai Mo | crawl-champion | 2026-12-19 (held) | Frequency cap reached (6 marketing emails in 30 days, cap 4): hold sends |
-| Lia Ng | crawl-champion | 2026-12-12 | Target account Eastlake Mutual (tier 2): add to the outreach list |
+| Ana Lee | learn-champion | 2026-12-12 |  |
+| Gus Rho | learn-champion | 2026-12-12 | Target account Cobalt Ridge Bank (tier 1): add to the outreach list |
+| Ivy Tan | learn-champion | 2026-12-12 |  |
+| Bo Kim | compare-end_user | 2026-12-12 |  |
+| Ira Kay | learn-champion | 2026-12-12 | Confirm whether 'Clicked Link' should count as a response in your campaign member statuses |
+| Kai Mo | learn-champion | 2026-12-19 (held) | Frequency cap reached (6 marketing emails in 30 days, cap 4): hold sends |
+| Lia Ng | learn-champion | 2026-12-12 | Target account Eastlake Mutual (tier 2): add to the outreach list |
 
 ## Lane B: target accounts
 

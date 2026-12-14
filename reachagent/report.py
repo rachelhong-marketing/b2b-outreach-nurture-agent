@@ -80,7 +80,7 @@ def tracks_md(rules):
          f"Rules for every track: no more than {n['max_marketing_emails_30d']} marketing emails in 30 days across all programs, at least {n['min_days_between_emails']} days between nurture emails, and a stop on unsubscribe, hard bounce or do-not-contact.", ""]
     for stage, t in TRACKS.items():
         L += [f"## {stage.capitalize()}", "", t["goal"], "", "| Day | Email | Call to action |", "|---|---|---|"] + [f"| {e['day']} | {e['type']} | {e['cta']} |" for e in t["emails"]] + [""]
-    L += ["## When a lead leaves a track", "", "- **To the SDR:** a real response and fit A or B, or a real response at a Tier 1 or Tier 2 account.", "- **Removed:** unsubscribe, hard bounce or do-not-contact.", f"- **Restart:** no activity for {n['reenter_after_days']} days, back to the crawl stage.", ""]
+    L += ["## When a lead leaves a track", "", "- **To the SDR:** a real response and fit A or B, or a real response at a Tier 1 or Tier 2 account.", "- **Removed:** unsubscribe, hard bounce or do-not-contact.", f"- **Restart:** no activity for {n['reenter_after_days']} days, back to the learn stage.", ""]
     return "\n".join(L)
 
 
