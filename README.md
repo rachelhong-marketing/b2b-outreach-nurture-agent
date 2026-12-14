@@ -46,14 +46,23 @@ Your export's column names will differ. Pass a column map (`colmaps` in `cli.run
 
 | Type | Meaning | What the agent does |
 |---|---|---|
-| Role gap | A buying role has no usable contact (for example, no technical evaluator) | A lookup spec for ZoomInfo or Clay and a Sales Navigator search recipe |
+| Role gap | A buying role has no usable contact (for example, no technical evaluator) | A lookup spec for ZoomInfo or Clay and a Sales Navigator search for you to run |
 | Contact-data gap | You have the person but cannot reach them on a channel: no email, generic address, no phone, no LinkedIn URL, incomplete mailing address | An enrichment request, and the touches that need it are skipped with the reason |
 | Quality gap | The record should not be used yet: duplicate, stale (last verified over a year ago), invalid email, already in the CRM with an owner, do-not-contact, a title that fits more than one role | Held out of sequences, with the reason |
 | Engagement gap | The person is known but silent while others at the account responded | Flagged so they get their own touch |
 
 ### The Sales Navigator step
 
-LinkedIn Sales Navigator is a tool a person uses. This agent does not run searches in it or scrape it. For each role gap it writes the recipe for a person to run: the company, title keywords, seniority, function, titles to exclude and the list name to save to. It also exports your accounts as a CSV for the account list upload. Filter names and Boolean support vary by version, so adjust the recipe to what your screen offers. For finding and verifying the contact, ZoomInfo or Clay is the better source.
+When a target account is missing a key role, the agent writes a search for you to run in LinkedIn Sales Navigator: company, job title keywords, seniority, function, titles to leave out, and a name for the saved list. It does not log in to or scrape LinkedIn. You run the search, pick the right people, and save them. It can also export your accounts as a CSV to upload as an account list. Filter names and Boolean (OR / AND) support vary by Sales Navigator version, so adjust to what your screen shows. To find and verify a contact's email or phone number, use ZoomInfo or Clay.
+
+For example, for an account with no data governance contact:
+
+- Company: Acme Corp
+- Title keywords: "data governance" OR "data quality" OR "data steward"
+- Seniority: Director, VP
+- Function: Information Technology
+- Exclude titles: intern, student, consultant
+- Save to list: Acme - Data Governance
 
 ## Sequences and nurture
 

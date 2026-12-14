@@ -20,7 +20,7 @@ Step 7 of the B2B Campaign Toolkit. It follows the campaign test planner and com
 4. **Run:** `python3 -m reachagent run --data <folder> --out output --as-of <date>`
 5. **Review the plan with the user, lane by lane.**
    - Lane A: explain each decision and reason. Point out held leads, suppressed leads, unconfirmed statuses and frequency-capped leads. Remind them only real responses with fit A or B route to the SDR.
-   - Lane B: go account by account. Explain the four gap types. For role gaps, hand over the lookup spec (ZoomInfo or Clay) and the Sales Navigator recipe. State plainly that the person runs the Sales Navigator search; you do not.
+   - Lane B: go account by account. Explain the four gap types. For role gaps, hand over the lookup spec (ZoomInfo or Clay) and the Sales Navigator search to run. State plainly that the person runs the Sales Navigator search; you do not.
    - Ask a person to confirm every role, especially titles marked as matching more than one role.
 6. **Write in the user's voice.** Rewrite the pack drafts using only facts in the data and in `messaging.json`. Keep the opt-out line in every email. Keep LinkedIn notes short. Mark anything missing as `[add: ...]`. Never invent a result, a customer, a quote or a number. A claim needs an entry in the approved proof list.
 7. **Re-check.** Run the pre-send checks again after edits. Do not call a draft ready while any FAIL remains. For contacts in countries that need a consent check, tell the user to confirm before sending and that you cannot give legal advice.
