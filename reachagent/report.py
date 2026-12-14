@@ -82,3 +82,17 @@ def tracks_md(rules):
         L += [f"## {stage.capitalize()}", "", t["goal"], "", "| Day | Email | Call to action |", "|---|---|---|"] + [f"| {e['day']} | {e['type']} | {e['cta']} |" for e in t["emails"]] + [""]
     L += ["## When a lead leaves a track", "", "- **To the SDR:** a real response and fit A or B, or a real response at a Tier 1 or Tier 2 account.", "- **Removed:** unsubscribe, hard bounce or do-not-contact.", f"- **Restart:** no activity for {n['reenter_after_days']} days, back to the crawl stage.", ""]
     return "\n".join(L)
+
+
+def nurture_emails_md(drafts, rules):
+    n = rules["nurture"]
+    L = ["# Nurture email drafts", "",
+         "One draft per email in each track that has leads in it. Each draft uses the merge tag " + f"`{n['first_name_tag']}` for the first name and `{n['unsubscribe_tag']}` for the unsubscribe link. "
+         "Swap them for your email platform's syntax. Facts come only from the approved messaging file. A person edits and approves every email before it goes out. Send days and spacing follow the track, and the frequency cap still applies.", ""]
+    cur = None
+    for d in drafts:
+        if d["track"] != cur:
+            cur = d["track"]
+            L += [f"## {cur}", ""]
+        L += [f"### Email {d['step']}, day {d['day']}: {d['type']}", f"Call to action: {d['cta']}", "", f"Subject: {d['subject']}", "", d["body"], ""]
+    return "\n".join(L)

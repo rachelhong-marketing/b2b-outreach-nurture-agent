@@ -1,18 +1,20 @@
 """Lane A: assign each nurture lead to a track by stage and persona, and respect the frequency cap."""
 from datetime import timedelta
 
+from .sequences import _Fill, pillar_for
+
 TRACKS = {
     "crawl": {"goal": "Build trust and awareness. Teach, do not sell.", "emails": [
-        {"day": 0, "type": "Educational guide on the problem", "cta": "Read the guide"},
-        {"day": 7, "type": "Short checklist or template", "cta": "Download the checklist"},
-        {"day": 21, "type": "Customer story or data point", "cta": "See how a similar team did it"}]},
+        {"day": 0, "type": "Educational guide on the problem", "template": "crawl_guide", "cta": "Read the guide"},
+        {"day": 7, "type": "Short checklist or template", "template": "crawl_checklist", "cta": "Download the checklist"},
+        {"day": 21, "type": "Customer story or data point", "template": "crawl_story", "cta": "See how a similar team did it"}]},
     "walk": {"goal": "Help them compare options and see themselves using it.", "emails": [
-        {"day": 0, "type": "Comparison or how-it-works piece", "cta": "See how it works"},
-        {"day": 10, "type": "Customer story close to their industry", "cta": "Read the story"},
-        {"day": 21, "type": "Invite to a webinar or short assessment", "cta": "Take the readiness quiz"}]},
+        {"day": 0, "type": "Comparison or how-it-works piece", "template": "walk_compare", "cta": "See how it works"},
+        {"day": 10, "type": "Customer story close to their industry", "template": "walk_story", "cta": "Read the story"},
+        {"day": 21, "type": "Invite to a webinar or short assessment", "template": "walk_quiz", "cta": "Take the readiness quiz"}]},
     "run": {"goal": "They are close. Make the next step easy and ask for it.", "emails": [
-        {"day": 0, "type": "Next step: short working session offer", "cta": "Pick a time"},
-        {"day": 7, "type": "Answers to common objections", "cta": "Read the answers"}]},
+        {"day": 0, "type": "Next step: short working session offer", "template": "run_session", "cta": "Pick a time"},
+        {"day": 7, "type": "Answers to common objections", "template": "run_objections", "cta": "Read the answers"}]},
 }
 
 
@@ -36,3 +38,27 @@ def assign(lead, rules, as_of):
             "exit_to_sdr": "Real response and fit A or B, or a real response at a Tier 1 or Tier 2 account",
             "exit_remove": "Unsubscribe, hard bounce or do-not-contact",
             "reenter": f"No activity for {n['reenter_after_days']} days: restart at the crawl stage"}
+
+
+def draft_emails(pairs, rules, templates, messaging):
+    """Write the email copy for each (stage, persona) track in use. Each email uses a merge tag for the first name, so one draft serves every lead on the track.
+    Only the approved messaging file is used. Anything missing is marked [add: ...]."""
+    n = rules["nurture"]
+    pillar = pillar_for("", messaging)
+    proof = messaging["proof"][0] if messaging.get("proof") else {}
+    assets = {a.get("kind"): a["name"] for a in messaging.get("assets", [])}
+    footer = n["footer"].format(unsubscribe_tag=n["unsubscribe_tag"], mail_footer=rules["mail_footer"])
+    rows = []
+    for stage, persona in sorted(pairs, key=lambda x: (["crawl", "walk", "run"].index(x[0]), x[1])):
+        for i, e in enumerate(TRACKS[stage]["emails"], start=1):
+            tpl = templates["nurture"][e["template"]]
+            fields = _Fill(first_name=n["first_name_tag"], angle=templates["angles"].get(persona, templates["angles"]["other"]),
+                           pillar=pillar["statement"] if pillar else "[add: pillar]",
+                           proof_claim=proof.get("claim", "[add: approved proof claim]"), proof_source=proof.get("source", "[add: proof source]"),
+                           proof_link=proof.get("link", "[add: proof_link]"), booking_url=n["booking_url"],
+                           nurture_sender=n["sender_name"], nurture_footer=footer,
+                           **{"asset_" + k: v for k, v in assets.items()})
+            rows.append({"track": f"{stage}-{persona}", "stage": stage, "persona": persona, "step": i, "day": e["day"], "type": e["type"], "cta": e["cta"],
+                         "template": e["template"], "subject": tpl["subject"].format_map(fields), "body": tpl["body"].format_map(fields),
+                         "channel": "email", "touch": "nurture_" + e["template"], "status": "ready", "tracking_url": ""})
+    return rows

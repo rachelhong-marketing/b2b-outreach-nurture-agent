@@ -1,48 +1,281 @@
 {
-  "as_of_note": "Every number here is a default you should change to match your team.",
-  "real_responses": ["Form Submit", "Form Submitted", "Registered", "Attended", "Meeting booked", "Viewed a Demo", "Survey Completed"],
-  "needs_confirmation": ["Clicked Link"],
-  "suppress_statuses": ["Hard bounced", "Unsubscribe"],
-  "high_intent_statuses": ["Meeting booked", "Viewed a Demo", "Survey Completed"],
-  "stage_map": {
-    "Sent": "crawl", "Opened": "crawl", "Clicked Link": "crawl", "Direct Mail Received": "crawl", "Invited": "crawl", "No Show": "crawl",
-    "Form Submit": "walk", "Form Submitted": "walk", "Registered": "walk", "Attended": "walk",
-    "Survey Completed": "run", "Viewed a Demo": "run", "Meeting booked": "run"
+ "as_of_note": "Every number here is a default you should change to match your team.",
+ "real_responses": [
+  "Form Submit",
+  "Form Submitted",
+  "Registered",
+  "Attended",
+  "Meeting booked",
+  "Viewed a Demo",
+  "Survey Completed"
+ ],
+ "needs_confirmation": [
+  "Clicked Link"
+ ],
+ "suppress_statuses": [
+  "Hard bounced",
+  "Unsubscribe"
+ ],
+ "high_intent_statuses": [
+  "Meeting booked",
+  "Viewed a Demo",
+  "Survey Completed"
+ ],
+ "stage_map": {
+  "Sent": "crawl",
+  "Opened": "crawl",
+  "Clicked Link": "crawl",
+  "Direct Mail Received": "crawl",
+  "Invited": "crawl",
+  "No Show": "crawl",
+  "Form Submit": "walk",
+  "Form Submitted": "walk",
+  "Registered": "walk",
+  "Attended": "walk",
+  "Survey Completed": "run",
+  "Viewed a Demo": "run",
+  "Meeting booked": "run"
+ },
+ "sdr_fit_grades": [
+  "A",
+  "B"
+ ],
+ "owned_crm_statuses": [
+  "open_opp",
+  "customer",
+  "working"
+ ],
+ "sla_hours": {
+  "high": 4,
+  "normal": 24
+ },
+ "nurture": {
+  "max_marketing_emails_30d": 4,
+  "min_days_between_emails": 7,
+  "reenter_after_days": 90,
+  "sender_name": "The Fernhill Software team",
+  "first_name_tag": "{{first_name}}",
+  "unsubscribe_tag": "{{unsubscribe_link}}",
+  "booking_url": "fernhill.example/meet",
+  "footer": "You are receiving this because you took part in one of our campaigns. Unsubscribe: {unsubscribe_tag}. {mail_footer}"
+ },
+ "review_countries": [
+  "Germany",
+  "France",
+  "Italy",
+  "Spain",
+  "Netherlands",
+  "Ireland",
+  "United Kingdom",
+  "Sweden",
+  "Belgium",
+  "Poland"
+ ],
+ "contacts": {
+  "freshness_days": 365,
+  "max_contacts_per_account": 5,
+  "generic_prefixes": [
+   "info",
+   "sales",
+   "contact",
+   "admin",
+   "support",
+   "hello",
+   "office",
+   "marketing",
+   "team"
+  ],
+  "valid_email_status": [
+   "valid"
+  ],
+  "committee_by_tier": {
+   "1": [
+    "economic_buyer",
+    "champion",
+    "technical_evaluator"
+   ],
+   "2": [
+    "economic_buyer",
+    "champion"
+   ],
+   "3": [
+    "champion"
+   ]
   },
-  "sdr_fit_grades": ["A", "B"],
-  "owned_crm_statuses": ["open_opp", "customer", "working"],
-  "sla_hours": {"high": 4, "normal": 24},
-  "nurture": {"max_marketing_emails_30d": 4, "min_days_between_emails": 7, "reenter_after_days": 90},
-  "review_countries": ["Germany", "France", "Italy", "Spain", "Netherlands", "Ireland", "United Kingdom", "Sweden", "Belgium", "Poland"],
-  "contacts": {
-    "freshness_days": 365,
-    "max_contacts_per_account": 5,
-    "generic_prefixes": ["info", "sales", "contact", "admin", "support", "hello", "office", "marketing", "team"],
-    "valid_email_status": ["valid"],
-    "committee_by_tier": {"1": ["economic_buyer", "champion", "technical_evaluator"], "2": ["economic_buyer", "champion"], "3": ["champion"]},
-    "needed_channels_by_tier": {"1": ["email", "linkedin", "phone", "mail"], "2": ["email", "linkedin", "phone"], "3": ["email", "linkedin"]}
+  "needed_channels_by_tier": {
+   "1": [
+    "email",
+    "linkedin",
+    "phone",
+    "mail"
+   ],
+   "2": [
+    "email",
+    "linkedin",
+    "phone"
+   ],
+   "3": [
+    "email",
+    "linkedin"
+   ]
+  }
+ },
+ "roles": {
+  "economic_buyer": {
+   "title_words": [
+    "chief",
+    "cfo",
+    "coo",
+    "cio",
+    "cdo",
+    "cto",
+    "cmo",
+    "president",
+    "svp",
+    "evp",
+    "vp",
+    "vice president"
+   ],
+   "label": "economic buyer (signs the budget)"
   },
-  "roles": {
-    "economic_buyer": {"title_words": ["chief", "cfo", "coo", "cio", "cdo", "cto", "cmo", "president", "svp", "evp", "vp", "vice president"], "label": "economic buyer (signs the budget)"},
-    "technical_evaluator": {"title_words": ["engineer", "engineering", "architect", "administrator", "admin", "developer", "systems", "database", "analyst"], "label": "technical evaluator (checks it works)"},
-    "champion": {"title_words": ["director", "head of", "senior manager", "manager", "lead"], "function_words": ["marketing", "operations", "revenue", "customer", "data", "crm", "analytics", "growth"], "label": "champion (wants it and pushes for it)"}
+  "technical_evaluator": {
+   "title_words": [
+    "engineer",
+    "engineering",
+    "architect",
+    "administrator",
+    "admin",
+    "developer",
+    "systems",
+    "database",
+    "analyst"
+   ],
+   "label": "technical evaluator (checks it works)"
   },
-  "role_search": {
-    "economic_buyer": {"titles": ["Chief Data Officer", "Chief Information Officer", "Chief Operating Officer", "VP Customer Experience", "VP Marketing", "VP Operations"], "seniority": ["CXO", "VP"], "functions": ["Operations", "Information Technology", "Marketing"], "exclude": ["assistant", "intern", "former"]},
-    "champion": {"titles": ["Director of Marketing Operations", "Head of Customer Data", "Director of Revenue Operations", "Marketing Operations Manager"], "seniority": ["Director", "Manager"], "functions": ["Marketing", "Operations"], "exclude": ["assistant", "intern", "former"]},
-    "technical_evaluator": {"titles": ["CRM Administrator", "Data Engineer", "Salesforce Administrator", "Systems Architect"], "seniority": ["Senior", "Manager", "Entry"], "functions": ["Information Technology", "Engineering"], "exclude": ["intern", "former"]}
+  "champion": {
+   "title_words": [
+    "director",
+    "head of",
+    "senior manager",
+    "manager",
+    "lead"
+   ],
+   "function_words": [
+    "marketing",
+    "operations",
+    "revenue",
+    "customer",
+    "data",
+    "crm",
+    "analytics",
+    "growth"
+   ],
+   "label": "champion (wants it and pushes for it)"
+  }
+ },
+ "role_search": {
+  "economic_buyer": {
+   "titles": [
+    "Chief Data Officer",
+    "Chief Information Officer",
+    "Chief Operating Officer",
+    "VP Customer Experience",
+    "VP Marketing",
+    "VP Operations"
+   ],
+   "seniority": [
+    "CXO",
+    "VP"
+   ],
+   "functions": [
+    "Operations",
+    "Information Technology",
+    "Marketing"
+   ],
+   "exclude": [
+    "assistant",
+    "intern",
+    "former"
+   ]
   },
-  "checks": {
-    "linkedin_note_max_chars": 300,
-    "linkedin_message_max_chars": 1900,
-    "email_subject_max_chars": 60,
-    "email_body_max_words": 150,
-    "limits_note": "Platform limits change. Confirm the current LinkedIn limits for your account type and edit these numbers.",
-    "banned_phrases": ["guarantee", "100%", "risk-free", "act now", "limited time", "revolutionary", "game-changing", "no obligation"]
+  "champion": {
+   "titles": [
+    "Director of Marketing Operations",
+    "Head of Customer Data",
+    "Director of Revenue Operations",
+    "Marketing Operations Manager"
+   ],
+   "seniority": [
+    "Director",
+    "Manager"
+   ],
+   "functions": [
+    "Marketing",
+    "Operations"
+   ],
+   "exclude": [
+    "assistant",
+    "intern",
+    "former"
+   ]
   },
-  "sender": {"title": "Sales Development Representative", "company": "Fernhill Software"},
-  "unsubscribe_line": "If this is not relevant, reply 'no thanks' and I will not email you again.",
-  "mail_footer": "Fernhill Software, 100 Example Street, Sample City (made-up address)",
-  "tracking": {"base_url": "https://fernhill.example/hello", "utm_campaign": "account-outreach"},
-  "dispositions": ["No answer", "Wrong person", "Not now (re-engage in 90 days)", "Not interested", "Interested: meeting booked", "Bad data: email", "Bad data: phone", "Do not contact"]
+  "technical_evaluator": {
+   "titles": [
+    "CRM Administrator",
+    "Data Engineer",
+    "Salesforce Administrator",
+    "Systems Architect"
+   ],
+   "seniority": [
+    "Senior",
+    "Manager",
+    "Entry"
+   ],
+   "functions": [
+    "Information Technology",
+    "Engineering"
+   ],
+   "exclude": [
+    "intern",
+    "former"
+   ]
+  }
+ },
+ "checks": {
+  "linkedin_note_max_chars": 300,
+  "linkedin_message_max_chars": 1900,
+  "email_subject_max_chars": 60,
+  "email_body_max_words": 150,
+  "limits_note": "Platform limits change. Confirm the current LinkedIn limits for your account type and edit these numbers.",
+  "banned_phrases": [
+   "guarantee",
+   "100%",
+   "risk-free",
+   "act now",
+   "limited time",
+   "revolutionary",
+   "game-changing",
+   "no obligation"
+  ]
+ },
+ "sender": {
+  "title": "Sales Development Representative",
+  "company": "Fernhill Software"
+ },
+ "unsubscribe_line": "If this is not relevant, reply 'no thanks' and I will not email you again.",
+ "mail_footer": "Fernhill Software, 100 Example Street, Sample City (made-up address)",
+ "tracking": {
+  "base_url": "https://fernhill.example/hello",
+  "utm_campaign": "account-outreach"
+ },
+ "dispositions": [
+  "No answer",
+  "Wrong person",
+  "Not now (re-engage in 90 days)",
+  "Not interested",
+  "Interested: meeting booked",
+  "Bad data: email",
+  "Bad data: phone",
+  "Do not contact"
+ ]
 }

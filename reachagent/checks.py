@@ -35,7 +35,12 @@ def check_touch(t, rules, messaging, contact_country=""):
         words = len(t["body"].split())
         if words > c["email_body_max_words"]:
             out.append(("warn", f"Body is {words} words (limit {c['email_body_max_words']})"))
-        if rules["unsubscribe_line"] not in t["body"]:
+        if t["touch"].startswith("nurture_"):
+            if "unsubscribe" not in t["body"].lower():
+                out.append(("fail", "No unsubscribe link"))
+            if rules["mail_footer"] not in t["body"]:
+                out.append(("fail", "No postal address footer"))
+        elif rules["unsubscribe_line"] not in t["body"]:
             out.append(("fail", "No opt-out line"))
         if contact_country in rules["review_countries"]:
             out.append(("warn", f"{contact_country}: confirm consent and lawful basis before sending"))

@@ -21,6 +21,7 @@ def run(data_dir, out, as_of, rules_dir=RULES, colmaps=None, messaging_path=None
     ctx = triage.build_context(data, rules)
     t = triage.triage(data["leads"], rules, ctx, as_of)
     nur = [nurture.assign(r, rules, as_of) for r in t if r["decision"] == "Nurture"]
+    ndrafts = nurture.draft_emails({(n["stage"], n["persona"]) for n in nur}, rules, templates, messaging)
     by_acct = {}
     for c in data["contacts"]:
         by_acct.setdefault(c["account_id"], []).append(c)
@@ -44,7 +45,10 @@ def run(data_dir, out, as_of, rules_dir=RULES, colmaps=None, messaging_path=None
                 findings.append({"severity": sev, "company": acct["company"], "contact": tch["contact"], "touch": tch["touch"], "message": msg})
         all_touches += pack["touches"]
         accounts.append({"account": acct, "analysis": an, "pack": pack, "recipes": rec})
-    res = {"triage": t, "nurture": nur, "accounts": accounts, "findings": findings}
+    for d in ndrafts:
+        for sev, msg in checks.check_touch(d, rules, messaging):
+            findings.append({"severity": sev, "company": "Nurture", "contact": d["track"], "touch": d["touch"], "message": msg})
+    res = {"triage": t, "nurture": nur, "nurture_drafts": ndrafts, "accounts": accounts, "findings": findings}
     os.makedirs(os.path.join(out, "packs"), exist_ok=True)
     with open(os.path.join(out, "reach-plan.md"), "w", encoding="utf-8") as fh:
         fh.write(report.plan_md(res, rules, as_of))
@@ -53,6 +57,10 @@ def run(data_dir, out, as_of, rules_dir=RULES, colmaps=None, messaging_path=None
             fh.write(report.packs_md(a))
     with open(os.path.join(out, "nurture-tracks.md"), "w", encoding="utf-8") as fh:
         fh.write(report.tracks_md(rules))
+    with open(os.path.join(out, "nurture-emails.md"), "w", encoding="utf-8") as fh:
+        fh.write(report.nurture_emails_md(ndrafts, rules))
+    exports.write_csv(os.path.join(out, "exports", "nurture-email-copy.csv"), ["track", "step", "send_day", "email", "call_to_action", "subject", "body"],
+                      [[d["track"], d["step"], d["day"], d["type"], d["cta"], d["subject"], d["body"]] for d in ndrafts])
     exports.sequence_import(os.path.join(out, "exports", "sequence-import.csv"), all_touches, contacts_by_id)
     exports.mailing_list(os.path.join(out, "exports", "direct-mail-list.csv"), all_touches, contacts_by_id)
     exports.lookups(os.path.join(out, "exports", "contact-lookups.csv"), lookup_rows)

@@ -1,14 +1,61 @@
 {
-  "note": "Made-up messaging for the fictional Fernhill Software. In real use this comes from step 1 (positioning). Claims here are the only ones the drafts may use.",
-  "pillars": [
-    {"id": "M1", "industries": ["Financial services", "Insurance"], "statement": "Duplicate customer records split a client's history across systems, so reports and outreach go to the wrong people."},
-    {"id": "M2", "industries": ["Healthcare", "Logistics"], "statement": "Clean, matched customer records mean fewer returned mailings and fewer manual fixes."},
-    {"id": "M0", "industries": [], "statement": "Trusted customer data is the base for every campaign and report."}
-  ],
-  "proof": [
-    {"id": "P1", "claim": "In a made-up sample of 10,000 records, the platform found 12% duplicates before a CRM move.", "source": "Fernhill sample case study (made up)"}
-  ],
-  "assets": [
-    {"id": "S1", "name": "the duplicate-records checklist (fernhill.example/checklist)"}
-  ]
+ "note": "Made-up messaging for the fictional Fernhill Software. In real use this comes from step 1 (positioning). Claims here are the only ones the drafts may use.",
+ "pillars": [
+  {
+   "id": "M1",
+   "industries": [
+    "Financial services",
+    "Insurance"
+   ],
+   "statement": "Duplicate customer records split a client's history across systems, so reports and outreach go to the wrong people."
+  },
+  {
+   "id": "M2",
+   "industries": [
+    "Healthcare",
+    "Logistics"
+   ],
+   "statement": "Clean, matched customer records mean fewer returned mailings and fewer manual fixes."
+  },
+  {
+   "id": "M0",
+   "industries": [],
+   "statement": "Trusted customer data is the base for every campaign and report."
+  }
+ ],
+ "proof": [
+  {
+   "id": "P1",
+   "claim": "In a made-up sample of 10,000 records, the platform found 12% duplicates before a CRM move.",
+   "source": "Fernhill sample case study (made up)",
+   "link": "fernhill.example/story"
+  }
+ ],
+ "assets": [
+  {
+   "id": "S1",
+   "name": "the duplicate-records checklist (fernhill.example/checklist)",
+   "kind": "checklist"
+  },
+  {
+   "id": "S2",
+   "kind": "guide",
+   "name": "the guide to trusting your customer data (fernhill.example/guide)"
+  },
+  {
+   "id": "S3",
+   "kind": "quiz",
+   "name": "the customer data readiness quiz (fernhill.example/quiz)"
+  },
+  {
+   "id": "S4",
+   "kind": "how_it_works",
+   "name": "the how-it-works page (fernhill.example/how-it-works)"
+  },
+  {
+   "id": "S5",
+   "kind": "faq",
+   "name": "the common questions page (fernhill.example/faq)"
+  }
+ ]
 }

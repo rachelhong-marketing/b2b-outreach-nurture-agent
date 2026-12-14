@@ -209,11 +209,55 @@ class Checks(Setup):
         self.assertTrue(any("Germany" in m for s, m in self.sev(self.touch(), "Germany")))
 
 
+class NurtureCopy(Setup):
+    def drafts(self, messaging=None, pairs=None):
+        pairs = pairs or {("crawl", "champion"), ("walk", "economic_buyer"), ("run", "technical_evaluator")}
+        return nurture.draft_emails(pairs, self.rules, self.templates, messaging or self.messaging)
+
+    def test_every_email_in_each_track_is_drafted(self):
+        d = self.drafts()
+        self.assertEqual(len(d), 3 + 3 + 2)
+        self.assertEqual([x["step"] for x in d if x["track"] == "run-technical_evaluator"], [1, 2])
+
+    def test_sample_drafts_pass_the_pre_send_checks(self):
+        for x in self.drafts():
+            self.assertEqual([m for sev, m in checks.check_touch(x, self.rules, self.messaging) if sev == "fail"], [], x["track"])
+
+    def test_copy_uses_merge_tags_and_the_persona_angle(self):
+        d = self.drafts()
+        self.assertTrue(all("{{first_name}}" in x["body"] and "{{unsubscribe_link}}" in x["body"] for x in d))
+        self.assertIn(self.templates["angles"]["champion"], next(x for x in d if x["track"] == "crawl-champion")["body"])
+
+    def test_missing_asset_is_marked_not_invented(self):
+        m = copy.deepcopy(self.messaging)
+        m["assets"] = [a for a in m["assets"] if a["kind"] != "quiz"]
+        quiz = next(x for x in self.drafts(m) if x["template"] == "walk_quiz")
+        self.assertIn("[add: asset_quiz]", quiz["body"])
+        self.assertTrue(any("placeholder" in msg for sev, msg in checks.check_touch(quiz, self.rules, m)))
+
+    def test_missing_footer_or_unsubscribe_fails(self):
+        x = dict(self.drafts()[0])
+        x["body"] = "Hi {{first_name}}, hello."
+        msgs = [m for sev, m in checks.check_touch(x, self.rules, self.messaging)]
+        self.assertIn("No unsubscribe link", msgs)
+        self.assertIn("No postal address footer", msgs)
+
+    def test_unapproved_number_in_copy_fails(self):
+        x = dict(self.drafts()[0])
+        x["body"] += " Cut costs by 40%."
+        self.assertTrue(any("40%" in m for sev, m in checks.check_touch(x, self.rules, self.messaging)))
+
+    def test_every_track_email_has_a_template(self):
+        for st in nurture.TRACKS.values():
+            for e in st["emails"]:
+                self.assertIn(e["template"], self.templates["nurture"])
+
+
 class Pipeline(unittest.TestCase):
     def test_full_run_writes_everything_and_sample_drafts_are_clean(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = cli.run(DATA, tmp, AS_OF)
-            for f in ("reach-plan.md", "nurture-tracks.md", "packs/A002.md", "exports/sequence-import.csv", "exports/direct-mail-list.csv", "exports/contact-lookups.csv",
+            for f in ("reach-plan.md", "nurture-tracks.md", "nurture-emails.md", "exports/nurture-email-copy.csv", "packs/A002.md", "exports/sequence-import.csv", "exports/direct-mail-list.csv", "exports/contact-lookups.csv",
                       "exports/enrichment-requests.csv", "exports/salesnav-account-list.csv", "exports/nurture-assignments.csv", "exports/sdr-queue.csv", "exports/tracking-sheet.csv", "exports/dispositions.csv"):
                 self.assertTrue(os.path.exists(os.path.join(tmp, f)), f)
             self.assertEqual([f for f in res["findings"] if f["severity"] == "fail"], [])

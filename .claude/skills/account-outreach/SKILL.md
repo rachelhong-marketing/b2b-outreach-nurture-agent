@@ -1,6 +1,6 @@
 ---
 name: account-outreach
-description: Follow-up after a B2B campaign launches. Triages campaign leads into SDR queue, nurture, hold or suppress; cleans a ZoomInfo or Clay contact export; maps the buying committee by title and finds role, contact-data, quality and engagement gaps; writes Sales Navigator search recipes and lookup specs for missing roles; drafts the copy for multi-channel SDR sequences (email, LinkedIn, phone, direct mail) from approved messaging and plans nurture tracks (topic, call to action and timing; full nurture email copy only when asked); runs pre-send checks and writes import files. Use when someone asks who an SDR should contact, how to nurture MQLs that are not sales-ready, how to build outreach for target accounts, or how to turn a ZoomInfo or Clay list into sequences.
+description: Follow-up after a B2B campaign launches. Triages campaign leads into SDR queue, nurture, hold or suppress; cleans a ZoomInfo or Clay contact export; maps the buying committee by title and finds role, contact-data, quality and engagement gaps; writes Sales Navigator search recipes and lookup specs for missing roles; drafts the copy for multi-channel SDR sequences (email, LinkedIn, phone, direct mail) from approved messaging and plans nurture tracks and drafts each nurture email (subject, body, call to action, timing); runs pre-send checks and writes import files. Use when someone asks who an SDR should contact, how to nurture MQLs that are not sales-ready, how to build outreach for target accounts, or how to turn a ZoomInfo or Clay list into sequences.
 ---
 
 # Account outreach and nurture
@@ -24,7 +24,7 @@ Step 7 of the B2B Campaign Toolkit. It follows the campaign test planner and com
    - Ask a person to confirm every role, especially titles marked as matching more than one role.
 6. **Write in the user's voice.** Rewrite the pack drafts using only facts in the data and in `messaging.json`. Keep the opt-out line in every email. Keep LinkedIn notes short. Mark anything missing as `[add: ...]`. Never invent a result, a customer, a quote or a number. A claim needs an entry in the approved proof list.
 7. **Re-check.** Run the pre-send checks again after edits. Do not call a draft ready while any FAIL remains. For contacts in countries that need a consent check, tell the user to confirm before sending and that you cannot give legal advice.
-8. **Hand off.** Give the SDRs the pack, the sequence import file and the tracking sheet. Give marketing operations the nurture assignments. Give the direct mail vendor the mailing list. Tell the user to check each tool's current import template.
+8. **Hand off.** Give the SDRs the pack, the sequence import file and the tracking sheet. Give marketing operations the nurture assignments and the nurture email copy (`nurture-emails.md`, `exports/nurture-email-copy.csv`). Give the direct mail vendor the mailing list. Tell the user to check each tool's current import template.
 
 ## Rules
 - Plain, direct language. Short sentences.

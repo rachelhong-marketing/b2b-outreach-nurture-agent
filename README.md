@@ -14,10 +14,10 @@ After a campaign launches, two groups of people need follow-up. Campaign leads w
 | LinkedIn | Connection notes and follow-up messages | Posting or sending them |
 | Phone | Call talking points | Making the call |
 | Direct mail | The copy, plus a tracking code, short link and QR line | Printing or mailing it |
-| Nurture emails | The plan only: each email's topic, its call to action, and the timing ([tracks](docs/nurture-tracks.md)) | The full email copy. Write it from the plan, or ask Claude to draft it from your approved messaging |
+| Nurture emails | A full draft of each email in every track that has leads: subject, body, call to action, with merge tags for first name and unsubscribe link ([example](docs/example-nurture-emails.md)), plus the send timing | Sending them, or setting up the automation in your email platform |
 | Facts and claims | Only what is in your approved messaging file (step 1). Anything missing shows as `[add: ...]` | Inventing proof, numbers or customer names |
 
-Every draft goes through the [pre-send checks](#pre-send-checks) and is meant to be edited into your own voice before a person sends it.
+Nurture emails use only the assets and proof in your approved messaging file. Nurture sends are marketing email, so they carry an unsubscribe link and your postal address instead of the reply-to-opt-out line the SDR emails use. Every draft goes through the [pre-send checks](#pre-send-checks) and is meant to be edited into your own voice before a person sends it.
 
 All data here is made up. Fernhill Software is a fictional company, the accounts and people are invented, and every email domain ends in `.example`. Python 3 only, no packages to install.
 
@@ -52,6 +52,7 @@ Your export's column names will differ. Pass a column map (`colmaps` in `cli.run
 | Plan | Lead decisions, the SDR queue, nurture list, account gaps with actions, pre-send checks | [Plan](docs/example-plan.md) |
 | Outreach pack | For each account, every touch for every contact, by day and channel, with skipped touches and the reason | [Pack](docs/example-outreach-pack.md) |
 | Nurture tracks | Crawl, walk and run tracks with spacing, exit and restart rules | [Tracks](docs/nurture-tracks.md) |
+| Nurture email copy | The drafted emails for each track in use, as a readable file and as a CSV to load into your email platform | [Emails](docs/example-nurture-emails.md), `exports/nurture-email-copy.csv` |
 | Lookup and enrichment files | One row per missing role (for a ZoomInfo or Clay lookup) and one per missing contact detail | [Enrichment](docs/example-enrichment-requests.csv) |
 | Exports | Sequence import file, direct mail list with tracking codes, Sales Navigator account list, SDR queue, tracking sheet, outcome codes | `output/exports/` |
 
@@ -82,11 +83,11 @@ For example, for an account with no data governance contact:
 - **SDR sequences:** Tier 1 has 8 touches over 21 days across email, LinkedIn, phone and direct mail. Tier 2 has 7 over 23 days without direct mail. Tier 3 has 4 light touches. Edit `rules/sequences.json`.
 - **Sender:** the account owner in `accounts.csv`.
 - **Direct mail:** each piece gets a tracking code, a short link with UTM parameters and a QR line, so replies tie back to the mail. Only complete US addresses are included.
-- **Nurture:** crawl, walk and run tracks by persona. Stage comes from the campaign member status. A lead who reached the cap of marketing emails in 30 days is held. Emails are spaced at least 7 days apart. A lead leaves for the SDR queue on a real response and fit A or B, or is removed on unsubscribe, bounce or do-not-contact.
+- **Nurture:** crawl, walk and run tracks by persona, with a drafted email for each step (see `rules/templates.json`, under `nurture`). Stage comes from the campaign member status. A lead who reached the cap of marketing emails in 30 days is held. Emails are spaced at least 7 days apart. A lead leaves for the SDR queue on a real response and fit A or B, or is removed on unsubscribe, bounce or do-not-contact.
 
 ## Pre-send checks
 
-Every drafted touch is checked for: unfilled placeholders, risky phrases, numbers that are not in the approved claims, email subject and length, an opt-out line in every email, LinkedIn note and message length, a tracking link on direct mail, and a warning for contacts in countries that need a consent check. The limits are in `rules/rules.json` and platforms change them, so confirm yours.
+Every drafted touch is checked for: unfilled placeholders, risky phrases, numbers that are not in the approved claims, email subject and length, an opt-out line in every SDR email (an unsubscribe link and postal address in every nurture email), LinkedIn note and message length, a tracking link on direct mail, and a warning for contacts in countries that need a consent check. The limits are in `rules/rules.json` and platforms change them, so confirm yours.
 
 ## Try it
 
@@ -106,7 +107,8 @@ python3 -m unittest discover -s tests
 - It does not check that an email address is real. Verify in ZoomInfo or Clay.
 - Title matching is a first guess. A person confirms the role for each contact, especially the ones marked as matching more than one role.
 - Privacy rules vary by country and change. The checks are reminders, not legal advice.
-- It does not write the nurture email copy, only the plan for it. The SDR outreach drafts are fill-in templates, so edit them into your own voice before they go out.
+- The drafts, both SDR outreach and nurture emails, are fill-in templates. Edit them into your own voice before they go out.
+- It does not build the nurture program in your email platform. You load the copy and set the send schedule from the track.
 
 ## The Claude skill
 
