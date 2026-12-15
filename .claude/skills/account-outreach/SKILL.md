@@ -1,6 +1,6 @@
 ---
 name: account-outreach
-description: Follow-up after a B2B campaign launches. Triages campaign leads into SDR queue, nurture, hold or suppress; cleans a ZoomInfo or Clay contact export; maps the buying committee by title and finds role, contact-data, quality and engagement gaps; writes Sales Navigator search recipes and lookup specs for missing roles; drafts the copy for multi-channel SDR sequences (email, LinkedIn, phone, direct mail) from approved messaging and plans nurture tracks and drafts each nurture email (subject, body, call to action, timing); runs pre-send checks and writes import files. Use when someone asks who an SDR should contact, how to nurture MQLs that are not sales-ready, how to build outreach for target accounts, or how to turn a ZoomInfo or Clay list into sequences.
+description: Follow-up after a B2B campaign launches. Triages campaign leads into SDR queue, nurture, hold or suppress; cleans a ZoomInfo or Clay contact export; maps the buying committee by title and finds role, contact-data, quality and engagement gaps; matches LinkedIn interest signals (followers, post reactions, comments, profile views) to the target account list and drafts a low-pressure note for each match; writes Sales Navigator search recipes and lookup specs for missing roles; drafts the copy for multi-channel SDR sequences (email, LinkedIn, phone, direct mail) from approved messaging and plans nurture tracks and drafts each nurture email (subject, body, call to action, timing); runs pre-send checks and writes import files. Use when someone asks who an SDR should contact, how to use people who follow or engage with the company on LinkedIn, how to nurture MQLs that are not sales-ready, how to build outreach for target accounts, or how to turn a ZoomInfo or Clay list into sequences.
 ---
 
 # Account outreach and nurture
@@ -25,6 +25,15 @@ Step 7 of the B2B Campaign Toolkit. It follows the campaign test planner and com
 6. **Write in the user's voice.** Rewrite the pack drafts using only facts in the data and in `messaging.json`. Keep the opt-out line in every email. Keep LinkedIn notes short. Mark anything missing as `[add: ...]`. Never invent a result, a customer, a quote or a number. A claim needs an entry in the approved proof list.
 7. **Re-check.** Run the pre-send checks again after edits. Do not call a draft ready while any FAIL remains. For contacts in countries that need a consent check, tell the user to confirm before sending and that you cannot give legal advice.
 8. **Hand off.** Give the SDRs the pack, the sequence import file and the tracking sheet. Give marketing operations the nurture assignments and the nurture email copy (`nurture-emails.md`, `exports/nurture-email-copy.csv`). Give the direct mail vendor the mailing list. Tell the user to check each tool's current import template.
+
+## LinkedIn interest signals (Lane C)
+If the user has people who followed the company, reacted to or commented on a post, or viewed a profile:
+1. **Never read or scrape LinkedIn.** LinkedIn does not give out a page's follower list, and scraping breaks its rules. Ask the user to supply `signals.csv` from what LinkedIn shows them (admin notifications, post reactions and comments, "who viewed your profile", a Sales Navigator list if their version has one). Columns: signal_id, first_name, last_name, title, company, domain, signal_type (follows_company, reacted_to_post, commented_on_post, viewed_my_profile), signal_date, linkedin_url.
+2. Lead form fills are real responses. They go in `leads.csv`, not `signals.csv`.
+3. Run the tool. It matches by domain, then company name. Show the user every "Confirm the account first" row and ask a person to check the profile. Never guess a match.
+4. Explain the score using the reason on each row. The points are the team's choices in `rules/rules.json`. A follow is the weakest signal. A signal over 90 days old is never used to open.
+5. Rewrite the Reach out notes in the user's voice. Thank the person and offer something useful. Never write "I see you follow us" or "I noticed you viewed": it reads as being watched, and the pre-send check fails it.
+6. Nothing is sent. The SDR edits and sends.
 
 ## Rules
 - Plain, direct language. Short sentences.

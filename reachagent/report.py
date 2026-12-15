@@ -46,6 +46,7 @@ def plan_md(res, rules, as_of):
         for rg in [g for g in a["analysis"]["gaps"] if g["type"] == "role"]:
             L += ["", "```text", a["recipes"][rg["role"]], "```"]
         L.append("")
+    L += signals_md(res.get("signals") or [])
     fails = [f for f in res["findings"] if f["severity"] == "fail"]
     warns = [f for f in res["findings"] if f["severity"] == "warn"]
     L += ["## Pre-send checks", "", f"{len(fails)} problems to fix and {len(warns)} warnings across {sum(len(a['pack']['touches']) for a in res['accounts'])} drafted touches.", ""]
@@ -96,3 +97,31 @@ def nurture_emails_md(drafts, rules):
             L += [f"## {cur}", ""]
         L += [f"### Email {d['step']}, day {d['day']}: {d['type']}", f"Call to action: {d['cta']}", "", f"Subject: {d['subject']}", "", d["body"], ""]
     return "\n".join(L)
+
+
+def signals_md(rows):
+    """Lane C section: LinkedIn interest signals matched to target accounts."""
+    if not rows:
+        return []
+    L = ["", "## Lane C: LinkedIn interest signals", "",
+         "People who followed the company, reacted to or commented on a post, or viewed a profile, matched to your target accounts. "
+         "The list comes from LinkedIn's own screens, exported or copied by a person. Nothing here reads or scrapes LinkedIn.", ""]
+    counts = {}
+    for r in rows:
+        counts[r["decision"]] = counts.get(r["decision"], 0) + 1
+    L += ["| Decision | People |", "|---|---|"] + [f"| {k} | {v} |" for k, v in sorted(counts.items())] + [""]
+    reach = [r for r in rows if r["decision"] == "Reach out"]
+    if reach:
+        L += ["### Reach out", ""]
+        for r in reach:
+            L += [f"**{r['first_name']} {r['last_name']}**, {r['title']}, {r['company']} (Tier {r['tier']}, owner {r['owner']}). Score {r['score']}.", "",
+                  f"Why: {r['reason']}.", ""]
+            if r["note"]:
+                L += [f"Note: {r['note']}", ""]
+            L += ["```text", r["draft"]["body"], "```", ""]
+    for dec, head in (("Confirm the account first", "Confirm the account first"), ("Watch", "Watch"), ("No action", "No action"),
+                      ("Not a target account", "Not a target account"), ("Skip: do-not-contact", "Skipped: do-not-contact"), ("Skip: duplicate", "Skipped: duplicate")):
+        rs = [r for r in rows if r["decision"] == dec]
+        if rs:
+            L += [f"### {head}", ""] + [f"- {r['first_name']} {r['last_name']} ({r['company']}): {r['reason']}" for r in rs] + [""]
+    return L

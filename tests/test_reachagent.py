@@ -1,4 +1,5 @@
 import copy
+from shutil import copy as shutil_copy
 import os
 import sys
 import tempfile
@@ -6,7 +7,7 @@ import unittest
 from datetime import date
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from reachagent import checks, cli, contacts, data as D, nurture, recipes, sequences, triage  # noqa: E402
+from reachagent import checks, cli, contacts, data as D, nurture, recipes, sequences, signals, triage  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 DATA = os.path.join(ROOT, "sample-data")
@@ -253,12 +254,76 @@ class NurtureCopy(Setup):
                 self.assertIn(e["template"], self.templates["nurture"])
 
 
+class Signals(Setup):
+    def run_signals(self, rows=None, rules=None):
+        rows = rows if rows is not None else self.data["signals"]
+        return {r["signal_id"]: r for r in signals.evaluate(rows, self.data, rules or self.rules, self.ctx, self.messaging, self.templates, AS_OF)}
+
+    def test_senior_person_at_tier_1_with_fresh_signal_is_reached(self):
+        r = self.run_signals()["S001"]
+        self.assertEqual(r["decision"], "Reach out")
+        self.assertEqual(r["account_id"], "A001")
+        self.assertIn("checklist", r["draft"]["body"])
+
+    def test_non_target_company_is_not_drafted(self):
+        r = self.run_signals()["S007"]
+        self.assertEqual(r["decision"], "Not a target account")
+        self.assertIsNone(r["draft"])
+
+    def test_similar_name_needs_a_person_to_confirm(self):
+        r = self.run_signals()["S006"]
+        self.assertEqual(r["decision"], "Confirm the account first")
+        self.assertEqual(r["account_id"], "A003")
+        self.assertIsNone(r["draft"])
+
+    def test_old_signal_is_watched_not_opened_with(self):
+        self.assertEqual(self.run_signals()["S008"]["decision"], "Watch")
+
+    def test_duplicate_rows_are_skipped(self):
+        self.assertEqual(self.run_signals()["S010"]["decision"], "Skip: duplicate")
+
+    def test_known_contact_is_noted(self):
+        self.assertIn("C007", self.run_signals()["S002"]["note"])
+
+    def test_do_not_contact_domain_is_skipped(self):
+        ctx = dict(self.ctx, sup_domain={"alderlogistics.example": "competitor"})
+        rows = signals.evaluate(self.data["signals"], self.data, self.rules, ctx, self.messaging, self.templates, AS_OF)
+        self.assertEqual({r["signal_id"]: r for r in rows}["S001"]["decision"], "Skip: do-not-contact")
+
+    def test_matching_uses_domain_then_name(self):
+        accts = self.data["accounts"]
+        self.assertEqual(signals.match_account({"domain": "www.alderlogistics.example", "company": "x"}, accts, 0.8)[1], "domain")
+        self.assertEqual(signals.match_account({"domain": "", "company": "Alder Logistics"}, accts, 0.8)[1], "name")
+        self.assertIsNone(signals.match_account({"domain": "", "company": "Zzz Corp"}, accts, 0.8)[0])
+
+    def test_sample_notes_pass_the_pre_send_checks(self):
+        for r in self.run_signals().values():
+            if r["draft"]:
+                self.assertEqual([f for f in checks.check_touch(r["draft"], self.rules, self.messaging) if f[0] == "fail"], [], r["signal_id"])
+
+    def test_notes_that_sound_like_watching_fail(self):
+        t = dict(self.run_signals()["S001"]["draft"], body="Hi Avery, I see you follow our company. Want to learn more?")
+        self.assertTrue(any("watched" in m for sev, m in checks.check_touch(t, self.rules, self.messaging)))
+
+    def test_no_signal_file_means_no_lane_c(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for f in os.listdir(DATA):
+                if f != "signals.csv":
+                    shutil_copy(os.path.join(DATA, f), os.path.join(tmp, f))
+            res = cli.run(tmp, os.path.join(tmp, "out"), AS_OF)
+            self.assertEqual(res["signals"], [])
+
+    def test_bad_signal_type_stops_the_run(self):
+        rows = [dict(self.data["signals"][0], signal_type="scraped_everyone")]
+        self.assertIn("signal_type", " ".join(signals.check_input(rows, self.rules)))
+
+
 class Pipeline(unittest.TestCase):
     def test_full_run_writes_everything_and_sample_drafts_are_clean(self):
         with tempfile.TemporaryDirectory() as tmp:
             res = cli.run(DATA, tmp, AS_OF)
             for f in ("reach-plan.md", "nurture-tracks.md", "nurture-emails.md", "exports/nurture-email-copy.csv", "packs/A002.md", "exports/sequence-import.csv", "exports/direct-mail-list.csv", "exports/contact-lookups.csv",
-                      "exports/enrichment-requests.csv", "exports/salesnav-account-list.csv", "exports/nurture-assignments.csv", "exports/sdr-queue.csv", "exports/tracking-sheet.csv", "exports/dispositions.csv"):
+                      "exports/enrichment-requests.csv", "exports/salesnav-account-list.csv", "exports/nurture-assignments.csv", "exports/sdr-queue.csv", "exports/tracking-sheet.csv", "exports/dispositions.csv", "exports/signal-outreach.csv"):
                 self.assertTrue(os.path.exists(os.path.join(tmp, f)), f)
             self.assertEqual([f for f in res["findings"] if f["severity"] == "fail"], [])
             self.assertEqual(len(read(os.path.join(tmp, "exports", "sdr-queue.csv")).strip().splitlines()), 6)

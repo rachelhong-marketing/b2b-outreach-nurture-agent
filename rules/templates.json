@@ -71,5 +71,23 @@
    "subject": "Straight answers to common questions",
    "body": "Hi {first_name},\n\nBefore you decide, here are plain answers to the questions teams ask most about {angle}: {asset_faq}.\n\nIf yours is not there, reply and ask.\n\n{nurture_sender}\n\n{nurture_footer}"
   }
+ },
+ "signal": {
+  "follows_company": {
+   "subject": "",
+   "body": "Hi {first_name}, thanks for following {sender_company}. Teams in {industry} often tell us {angle} is the hard part. I can send {asset} if it would help. No reply needed if not. {sender_name}"
+  },
+  "reacted_to_post": {
+   "subject": "",
+   "body": "Hi {first_name}, thanks for engaging with our recent post. {pillar} I can send {asset} if it would help. {sender_name}"
+  },
+  "commented_on_post": {
+   "subject": "",
+   "body": "Hi {first_name}, thanks for adding to the conversation on our recent post. {pillar} If {angle} is on your list, I can send {asset} or answer a question. {sender_name}"
+  },
+  "viewed_my_profile": {
+   "subject": "",
+   "body": "Hi {first_name}, thanks for stopping by my profile. I work with teams in {industry} on {angle}. If it is useful, I can send {asset}. {sender_name}"
+  }
  }
 }

@@ -1,0 +1,11 @@
+signal_id,first_name,last_name,title,company,domain,signal_type,signal_date,linkedin_url
+S001,Avery,Quinn,Chief Data Officer,Alder Logistics Group,alderlogistics.example,commented_on_post,2026-12-08,linkedin.example/in/avery-quinn
+S002,Morgan,Blake,Chief Information Officer,Cobalt Ridge Bank,cobaltridge.example,follows_company,2026-12-10,linkedin.example/in/morgan-blake
+S003,Sasha,Reeve,VP Marketing,Dunmore Health Network,dunmorehealth.example,reacted_to_post,2026-12-05,linkedin.example/in/sasha-reeve
+S004,Noel,Park,Marketing Manager,Foxhall Credit Union,foxhallcu.example,follows_company,2026-12-11,linkedin.example/in/noel-park
+S005,Cam,Ortega,Director of Data Governance,Garnet Freight,,follows_company,2026-09-20,linkedin.example/in/cam-ortega
+S006,Robin,Tate,Chief Marketing Officer,Cobalt Ridge Bancorp,,commented_on_post,2026-12-09,linkedin.example/in/robin-tate
+S007,Pat,Lowe,Chief Financial Officer,Ridgeway Bank,ridgewaybank.example,follows_company,2026-12-07,linkedin.example/in/pat-lowe
+S008,Lee,Marsh,Data Analyst,Alder Logistics Group,,reacted_to_post,2026-08-01,linkedin.example/in/lee-marsh
+S009,Kit,Ames,Intern,Ivywood Software,ivywood.example,follows_company,2026-12-01,linkedin.example/in/kit-ames
+S010,Avery,Quinn,Chief Data Officer,Alder Logistics Group,alderlogistics.example,commented_on_post,2026-12-08,linkedin.example/in/avery-quinn

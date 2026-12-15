@@ -9,7 +9,7 @@ REQUIRED = {
     "contacts": ["contact_id", "account_id", "first_name", "last_name", "title", "email", "email_status"],
     "leads": ["lead_id", "email", "first_name", "last_name", "title", "company", "domain", "campaign", "member_status", "fit"],
 }
-OPTIONAL = ["crm", "suppression"]
+OPTIONAL = ["crm", "suppression", "signals"]
 
 
 def read_csv(path, colmap=None):
@@ -62,7 +62,9 @@ def check(data):
             problems.append(f"{name}.csv is missing columns: {', '.join(sorted(set(cols) - set(rows[0])))}.")
     for name in OPTIONAL:
         if data.get(name) is None:
-            problems.append(f"NOTE: {name}.csv not found. Without it, nothing is suppressed" if name == "suppression" else f"NOTE: {name}.csv not found. Without it, contacts already owned in the CRM cannot be detected")
+            notes = {"suppression": "nothing is suppressed", "crm": "contacts already owned in the CRM cannot be detected",
+                     "signals": "LinkedIn interest signals (followers, post reactions, profile views) are not matched to your target accounts"}
+            problems.append(f"NOTE: {name}.csv not found. Without it, {notes[name]}")
     accounts = data.get("accounts") or []
     ids = [a["account_id"] for a in accounts if "account_id" in a]
     if len(ids) != len(set(ids)):

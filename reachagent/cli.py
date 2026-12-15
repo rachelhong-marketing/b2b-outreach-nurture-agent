@@ -4,7 +4,7 @@ import shutil
 import sys
 from datetime import date
 
-from . import checks, contacts, data as D, exports, nurture, recipes, report, sequences, triage
+from . import checks, contacts, data as D, exports, nurture, recipes, report, sequences, signals, triage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES = os.path.join(HERE, "..", "rules")
@@ -48,7 +48,17 @@ def run(data_dir, out, as_of, rules_dir=RULES, colmaps=None, messaging_path=None
     for d in ndrafts:
         for sev, msg in checks.check_touch(d, rules, messaging):
             findings.append({"severity": sev, "company": "Nurture", "contact": d["track"], "touch": d["touch"], "message": msg})
-    res = {"triage": t, "nurture": nur, "nurture_drafts": ndrafts, "accounts": accounts, "findings": findings}
+    sig_rows = []
+    if data.get("signals"):
+        bad = signals.check_input(data["signals"], rules)
+        if bad:
+            raise SystemExit("Fix the input files first:\n- " + "\n- ".join(bad))
+        sig_rows = signals.evaluate(data["signals"], data, rules, ctx, messaging, templates, as_of)
+        for r in sig_rows:
+            if r["draft"]:
+                for sev, msg in checks.check_touch(r["draft"], rules, messaging):
+                    findings.append({"severity": sev, "company": r["company"], "contact": r["draft"]["contact"], "touch": r["draft"]["touch"], "message": msg})
+    res = {"triage": t, "nurture": nur, "nurture_drafts": ndrafts, "accounts": accounts, "findings": findings, "signals": sig_rows}
     os.makedirs(os.path.join(out, "packs"), exist_ok=True)
     with open(os.path.join(out, "reach-plan.md"), "w", encoding="utf-8") as fh:
         fh.write(report.plan_md(res, rules, as_of))
@@ -61,6 +71,11 @@ def run(data_dir, out, as_of, rules_dir=RULES, colmaps=None, messaging_path=None
         fh.write(report.nurture_emails_md(ndrafts, rules))
     exports.write_csv(os.path.join(out, "exports", "nurture-email-copy.csv"), ["track", "step", "send_day", "email", "call_to_action", "subject", "body"],
                       [[d["track"], d["step"], d["day"], d["type"], d["cta"], d["subject"], d["body"]] for d in ndrafts])
+    if sig_rows:
+        exports.write_csv(os.path.join(out, "exports", "signal-outreach.csv"),
+                          ["signal_id", "name", "title", "company", "account_id", "tier", "owner", "linkedin_url", "decision", "score", "reason", "note", "draft_message"],
+                          [[r["signal_id"], f"{r['first_name']} {r['last_name']}", r["title"], r["company"], r["account_id"], r["tier"], r["owner"], r["linkedin_url"],
+                            r["decision"], r["score"], r["reason"], r["note"], r["draft"]["body"] if r["draft"] else ""] for r in sig_rows])
     exports.sequence_import(os.path.join(out, "exports", "sequence-import.csv"), all_touches, contacts_by_id)
     exports.mailing_list(os.path.join(out, "exports", "direct-mail-list.csv"), all_touches, contacts_by_id)
     exports.lookups(os.path.join(out, "exports", "contact-lookups.csv"), lookup_rows)
@@ -96,4 +111,9 @@ def main(argv=None):
     for x in res["triage"]:
         c[x["decision"]] = c.get(x["decision"], 0) + 1
     f = sum(1 for x in res["findings"] if x["severity"] == "fail")
+    if res["signals"]:
+        sc = {}
+        for x in res["signals"]:
+            sc[x["decision"]] = sc.get(x["decision"], 0) + 1
+        print("LinkedIn signals: " + ", ".join(f"{k} {v}" for k, v in sorted(sc.items())) + ".")
     print("Wrote " + args.out + ". Leads: " + ", ".join(f"{k} {v}" for k, v in sorted(c.items())) + f". Drafts with problems: {f}.")

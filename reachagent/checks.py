@@ -44,6 +44,12 @@ def check_touch(t, rules, messaging, contact_country=""):
             out.append(("fail", "No opt-out line"))
         if contact_country in rules["review_countries"]:
             out.append(("warn", f"{contact_country}: confirm consent and lawful basis before sending"))
+    if t["touch"].startswith("signal_"):
+        for w in c["signal_banned_phrases"]:
+            if w in low:
+                out.append(("fail", f"Sounds like you watched them: '{w}'. Thank them or offer something useful instead"))
+        if len(t["body"]) > c["signal_note_max_chars"]:
+            out.append(("fail", f"Note is {len(t['body'])} characters (limit {c['signal_note_max_chars']}). Keep it short"))
     if t["touch"] == "linkedin_connect" and len(t["body"]) > c["linkedin_note_max_chars"]:
         out.append(("fail", f"Connection note is {len(t['body'])} characters (limit {c['linkedin_note_max_chars']}). {c['limits_note']}"))
     if t["touch"] == "linkedin_message" and len(t["body"]) > c["linkedin_message_max_chars"]:
